@@ -37,7 +37,7 @@ All C projects in this repository are written in accordance with the **42 Norm**
 ### Rank 04
 | Project | Description |
 | :--- | :--- |
-| **[Net practice](./net_practice)** |  |
+| **[Net practice](./net_practice)** | This project introduces basic networking, including IP configuration, connecting devices through a router, and understanding gateways. |
 
 
 
