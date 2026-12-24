@@ -8,8 +8,8 @@
 #include <iostream>
 
 typedef struct data {
-	std::string	f_name;
-	std::string	l_name;
+	std::string	fname;
+	std::string	lname;
 	std::string	nickname;
 	std::string	phone_num;
 	std::string	secret;
