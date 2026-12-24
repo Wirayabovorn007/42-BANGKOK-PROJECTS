@@ -9,17 +9,15 @@
 
 class PhoneBook {
 	private:
-		contact list[8];
+		Contact list[8];
 		int	curr;
-		
+
 		public:
-		int order;	
 		PhoneBook();
-		void find_oldest_ind();
-		bool add(std::string data, std::string type);
+		std::string strFitColumn(std::string t);
+		void add(Contact data);
 		void print_phone_book(int option);
 		void search(int index);
-		bool del_empty(int index);
 		bool contain_empty(int i);
 };
 

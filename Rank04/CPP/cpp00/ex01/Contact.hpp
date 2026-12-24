@@ -14,7 +14,7 @@ typedef struct data {
 	std::string	phone_num;
 	std::string	secret;
 	int	order;
-} contact;
+} Contact;
 
 
 #endif

@@ -4,65 +4,48 @@
 
 int	main()
 {
-	PhoneBook phonebook;
+	PhoneBook	phonebook;
+	Contact		contact;
+
 	while (1)
 	{
-		int op;
-		std::cout << "Select the operation: ADD (1), SEARCH (2), EXIT (3)" << std::endl;
+		std::string op;
+		std::cout << "Select the operation: ADD, SEARCH, EXIT" << std::endl;
 		std::cin >> op;
 
-		if (op > 3 || op < 1)
-			std::cout << "Invalid operator, try again." << std::endl;
-		else if (op == 3)
+		if (op != "ADD" && op != "SEARCH" && op != "EXIT")
+			continue;
+		if (op == "EXIT")
 		{
-			std::cout << "Stop the program.. Exiting.." << std::endl;
-			return 1;
+			char confirm;
+			std::cout << "This will quit the program and the contacts will be lost forever.\nAre you sure? Y/n" << std::endl;
+			std::cin >> confirm;
+			if (confirm == 'Y' || confirm == 'y') return 0; else continue;
 		}
-		else if (op == 1)
+		if (op == "ADD")
 		{
 			std::cout << "Enter the following fields to add." << std::endl;
-			std::string fname;
 			std::cout << "First name: ";
-			std::cin >> fname;
-			if (!(phonebook.add(fname, "fname"))) {
-				std::cout << "A contact can't have empty fields.";
-				continue ;
-			}
+			std::cin >> contact.fname;
+			
 
-			std::string lname;
 			std::cout << "Last name: ";
-			std::cin >> lname;
-			if (!(phonebook.add(lname, "lname"))) {
-				std::cout << "A contact can't have empty fields.";
-				continue ;
-			}
+			std::cin >> contact.lname;
+			
 
-			std::string nickname;
 			std::cout << "Nickname: ";
-			std::cin >> nickname;
-			if (!(phonebook.add(nickname, "nickname"))) {
-				std::cout << "A contact can't have empty fields.";
-				continue ;
-			}
+			std::cin >> contact.nickname;
+			
 
-			std::string phone_num;
 			std::cout << "Phone: ";
-			std::cin >> phone_num;
-			if (!(phonebook.add(phone_num, "phone_num"))) {
-				std::cout << "A contact can't have empty fields.";
-				continue ;
-			}
-
-			std::string secret;
+			std::cin >> contact.phone_num;
+			
 			std::cout << "Darkest Secret: ";
-			std::cin >> secret;
-			if (!(phonebook.add(secret, "secret"))) {
-				std::cout << "A contact can't have empty fields.";
-				continue ;
-			}
-			phonebook.order = phonebook.order + 1;
+			std::cin >> contact.secret;
+			
+			phonebook.add(contact);
 		}
-		else if (op == 2)
+		if (op == "SEARCH")
 		{
 			phonebook.print_phone_book(1);
 			std::cout << "Enter index number between 0-7: ";
@@ -70,9 +53,5 @@ int	main()
 			std::cin >> n;
 			phonebook.search(n);
 		}
-		
-
-
 	}
-	return 0;	
 }
