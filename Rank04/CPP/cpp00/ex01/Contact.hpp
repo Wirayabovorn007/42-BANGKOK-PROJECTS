@@ -4,7 +4,8 @@
 # define CONTACT_HPP
 
 #include <string>
-
+#include <iomanip>
+#include <iostream>
 
 typedef struct data {
 	std::string	f_name;
@@ -12,6 +13,7 @@ typedef struct data {
 	std::string	nickname;
 	std::string	phone_num;
 	std::string	secret;
+	int	order;
 } contact;
 
 
