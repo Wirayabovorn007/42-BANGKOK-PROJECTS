@@ -1,30 +1,22 @@
 #include <iostream>
 #include <string>
+#include <cctype>
 
 int	main(int argc, char *argv[])
 {
-	std::string text;
-
 	if (argc < 2)
 	{
-		std::cout << "* LOUD AND UNBEARABLE FEEDBACK NOISE *\n";
+		std::cout << "* LOUD AND UNBEARABLE FEEDBACK NOISE *" << std::endl;
 		return 0;
 	}
-	else
+	for (int k = 1; k < argc; k++)
 	{
-		int k = 1;
-		while (k < argc)
-		{
-			text = argv[k];
-			for (size_t i=0; i < text.length(); i++)
-				if (text[i] >= 'a' && text[i] <= 'z')
-					text[i] = text[i] - 32;
-			if (k != 1 && k < argc)
-				std::cout << " ";
-			std::cout << text;
-			k++;
-		}
+		std::string text = argv[k];
+
+		for (std::size_t i = 0; i < text.length(); i++)
+			text[i] = static_cast<char>(std::toupper(static_cast<unsigned char>(text[i])));
+		std::cout << text;
 	}
-	std::cout << "\n";
+	std::cout << std::endl;
 	return 0;
 }

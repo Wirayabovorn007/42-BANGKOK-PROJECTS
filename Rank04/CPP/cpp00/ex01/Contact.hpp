@@ -1,20 +1,28 @@
-
-
 #ifndef CONTACT_HPP
 # define CONTACT_HPP
 
 #include <string>
-#include <iomanip>
-#include <iostream>
 
-typedef struct data {
-	std::string	fname;
-	std::string	lname;
-	std::string	nickname;
-	std::string	phone_num;
-	std::string	secret;
-	int	order;
-} Contact;
+class Contact {
+	private:
+		std::string	_fname;
+		std::string	_lname;
+		std::string	_nname;
+		std::string	_phone;
+		std::string	_secret;
 
+	public:
+		void		setFname(const std::string &val);
+		void		setLname(const std::string &val);
+		void		setNickname(const std::string &val);
+		void		setPhoneNum(const std::string &val);
+		void		setSecret(const std::string &val);
+
+		std::string	getFname() const;
+		std::string	getLname() const;
+		std::string	getNickname() const;
+		std::string	getPhoneNum() const;
+		std::string	getSecret() const;
+};
 
 #endif

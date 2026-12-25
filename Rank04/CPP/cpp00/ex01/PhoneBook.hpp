@@ -1,24 +1,21 @@
 #ifndef PHONEBOOK_HPP
-#define PHONEBOOK_HPP
+# define PHONEBOOK_HPP
 
-#include "Contact.hpp"
-#include <iostream>
-#include <iomanip>
 #include <string>
-
+#include "Contact.hpp"
 
 class PhoneBook {
 	private:
-		Contact list[8];
-		int	curr;
+		Contact		list[8];
+		int			curr;
 
-		public:
+		std::string	strFitColumn(const std::string &text) const;
+
+	public:
 		PhoneBook();
-		std::string strFitColumn(std::string t);
-		void add(Contact data);
-		void print_phone_book(int option);
-		void search(int index);
-		bool contain_empty(int i);
+		void		add(const Contact &contact);
+		void		print_phone_book() const;
+		void		search(const std::string &input) const;
 };
 
 #endif
